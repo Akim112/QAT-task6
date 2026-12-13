@@ -1,0 +1,7 @@
+[tool.black]
+line-length = 79
+
+[tool.bandit]
+# `ping` is resolved through PATH, called with a fixed argument list, and never
+# invokes a shell. B404/B603 are generic warnings reviewed in ANALYSIS.md.
+skips = ["B404", "B603"]

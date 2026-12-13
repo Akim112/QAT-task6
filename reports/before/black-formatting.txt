@@ -1,0 +1,12 @@
+The first check could not start a multiprocessing worker in the restricted local shell. A subsequent Black formatting run completed:
+
+reformatted src/ru/hse/Account.py
+reformatted src/ru/hse/IAccountDataSource.py
+reformatted src/ru/hse/IAuthorizationSource.py
+reformatted src/ru/hse/OperationException.py
+reformatted src/ru/hse/client/ApiClient.py
+reformatted src/ru/hse/client/Client.py
+reformatted src/ru/hse/OperationResponse.py
+reformatted src/ru/hse/client/AccountManager.py
+
+All done! 8 files reformatted, 4 files left unchanged.
