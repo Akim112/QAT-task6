@@ -181,7 +181,7 @@ class AccountManager:
     def call_logout(self, account: Account) -> OperationResponse:
         auth_source = self._auth_source()
         session = account.get_active_session()
-        if not session:
+        if session is None:
             return OperationResponse(OperationResponse.NOT_LOGGED)
         response = auth_source.logout(account.get_login(), session)
         accepted = {
