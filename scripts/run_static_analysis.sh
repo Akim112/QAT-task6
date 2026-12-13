@@ -23,8 +23,9 @@ trap publish_summary EXIT
 # pip's user-installed command scripts are not always on PATH (notably on
 # macOS). Add that location, then make the command self-contained by checking
 # and installing the pinned project and analysis dependencies.
-PYTHON_USER_BASE="$($PYTHON_BIN -c 'import site; print(site.getuserbase())')"
-export PATH="$PYTHON_USER_BASE/bin:$PATH"
+PYTHON_USER_BASE="$("$PYTHON_BIN" -c 'import site; print(site.getuserbase())')"
+PYTHON_BIN_DIR="$(dirname "$PYTHON_BIN")"
+export PATH="$PYTHON_BIN_DIR:$PYTHON_USER_BASE/bin:$PATH"
 
 run_check() {
   local title="$1"

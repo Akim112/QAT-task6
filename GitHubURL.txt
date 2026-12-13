@@ -1,1 +1,1 @@
-ВСТАВЬТЕ СЮДА ССЫЛКУ НА ПУБЛИЧНЫЙ РЕПОЗИТОРИЙ GITHUB
+https://github.com/Akim112/QAT-task6
