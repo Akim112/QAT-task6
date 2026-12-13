@@ -16,13 +16,14 @@ publish_summary() {
   if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
     cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
   fi
+  return 0
 }
 trap publish_summary EXIT
 
 # pip's user-installed command scripts are not always on PATH (notably on
 # macOS). Add that location, then make the command self-contained by checking
 # and installing the pinned project and analysis dependencies.
-PYTHON_USER_BASE="$($PYTHON_BIN -m site --user-base)"
+PYTHON_USER_BASE="$($PYTHON_BIN -c 'import site; print(site.getuserbase())')"
 export PATH="$PYTHON_USER_BASE/bin:$PATH"
 
 run_check() {
@@ -36,7 +37,7 @@ run_check() {
     printf 'Command: `%s`\n\n' "$*"
   } >> "$REPORT"
 
-  if "$@" > "$log_path" 2>&1; then
+  if "$@" 2>&1 | tee "$log_path"; then
     if [[ -s "$log_path" ]]; then
       cat "$log_path" >> "$REPORT"
     else
